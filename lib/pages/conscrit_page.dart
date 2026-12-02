@@ -580,7 +580,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
         if (_birse >= 100.0) {
           _showCongratulations();
         } else {
-          if (!_isEventDialogOpen && _startTime != null && _bools == null && !_hasShownElections) {
+          if (!_isEventDialogOpen && _startTime != null && _bools == null) {
             final elapsedSeconds = DateTime.now().toUtc().difference(_startTime!).inSeconds;
             if (elapsedSeconds >= 3 * 3600) {
               _showElectionsPopup();
@@ -588,6 +588,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
           }
           _checkHeureTradEvent();
           _check508Event();
+          _checkNolsEvent();
           _checkRandomEvent();
           _checkGpsEvents();
         }
@@ -633,6 +634,17 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
       _last508DateTriggered = slotKey;
       _showEventDialog(event508);
       AchievementService().unlockAndShowPopup(context, '508');
+    }
+  }
+
+  void _checkNolsEvent() {
+    if (!_isPageVisible || _isLoading) return;
+
+    final now = DateTime.now();
+    if (now.month == 12 && now.day == 25) {
+      if (!AchievementService().isUnlocked('nols')) {
+        AchievementService().unlockAndShowPopup(context, 'nols');
+      }
     }
   }
 

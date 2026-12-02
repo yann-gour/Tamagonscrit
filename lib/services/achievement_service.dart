@@ -3,6 +3,8 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'audio_service.dart';
+import '../models/event_conscrit.dart';
+import '../pages/monome_page.dart' show monomeRefreshNotifier;
 
 class Achievement {
   final String id;
@@ -268,15 +270,15 @@ class AchievementService {
       zloeils: 1000,
       isHidden: true,
     ),
-  Achievement(
-  id: 'liancourt',
-  title: "Lianc's",
-  subtitle: "Usiner un conscrit à la Ferme de la Montagne",
-  description: "Déjà commit's ?",
-  icon: Symbols.home_pin,
-  zloeils: 1000,
-  isHidden: true,
-  ),
+    Achievement(
+    id: 'liancourt',
+    title: "Lianc's",
+    subtitle: "Usiner un conscrit à la Ferme de la Montagne",
+    description: "Déjà commit's ?",
+    icon: Symbols.home_pin,
+    zloeils: 1000,
+    isHidden: true,
+    ),
     Achievement(
       id: 'crapaud',
       title: "Crapaud",
@@ -303,6 +305,15 @@ class AchievementService {
       description: "Si vous voyez rôder dans cette enceinte, \nNe craignez rien car ce sont des Gadz'Arts !",
       icon: Symbols.help,
       imageUrl: 'https://img.icons8.com/material/96/ski-mask.png',
+      isHidden: true,
+    ),
+    Achievement(
+      id: 'nols',
+      title: "Ho ho ho",
+      subtitle: "Jouer le jour de Nol's",
+      description: "Debout, Gadz'Arts, allons faire bombance, \nNoël, Noël, levons tous nos cœurs !",
+      icon: Symbols.featured_seasonal_and_gifts,
+      imageUrl: 'https://img.icons8.com/material/96/santas-hat.png',
       isHidden: true,
     ),
     Achievement(
@@ -530,6 +541,12 @@ class AchievementService {
         }
       }
 
+      // Vérification de la date de Nol's (25 décembre)
+      final nowNols = DateTime.now();
+      if (nowNols.month == 12 && nowNols.day == 25 && !unlockedIds.contains('nols')) {
+        unlockedIds.add('nols');
+      }
+
       int commitsProgress = (mtCount > 0 ? 1 : 0) + (ftCount > 4 ? 4 : ftCount);
       int tridentProgress = (tridentMt > 0 ? 1 : 0) + (tridentZtAe > 0 ? 1 : 0) + (tridentMe > 0 ? 1 : 0);
       int otherUnlockedCount = unlockedIds.where((id) => id != 'le_duc').length;
@@ -635,6 +652,7 @@ class AchievementService {
 
       _isLoaded = true;
       achievementsRefreshNotifier.value++;
+      await checkAndAddEventConscrits();
     } catch (e) {
       debugPrint('Erreur lors du chargement des succès: $e');
     }
@@ -689,6 +707,63 @@ class AchievementService {
     return achievement.isUnlocked;
   }
 
+  Future<void> checkAndAddEventConscrits() async {
+    final user = Supabase.instance.client.auth.currentUser;
+    if (user == null) return;
+
+    try {
+      final response = await Supabase.instance.client
+          .from('conscrits')
+          .select('name')
+          .eq('user_id', user.id);
+
+      final List<dynamic> existingConscrits = response as List<dynamic>;
+      final Set<String> existingNames = existingConscrits
+          .map((c) => (c['name'] as String?)?.trim().toLowerCase() ?? '')
+          .toSet();
+
+      bool newlyAdded = false;
+
+      for (final event in EventConscrits.all) {
+        if (isUnlocked(event.achievementId)) {
+          final eventNameLower = event.bucque.trim().toLowerCase();
+          if (!existingNames.contains(eventNameLower)) {
+            await Supabase.instance.client.from('conscrits').insert({
+              'user_id': user.id,
+              'name': event.bucque,
+              'fams': event.fams,
+              'tabagns': event.tabagns ?? '',
+              'trads': event.trads,
+              'rank': 'Événementiel',
+              'skin_color': '#E5AA7A',
+              'hair_color': '#9C5A3C',
+              'created_at': DateTime.now().toUtc().toIso8601String(),
+            });
+            existingNames.add(eventNameLower);
+            newlyAdded = true;
+            debugPrint('Conscrit événementiel ajouté : ${event.bucque}');
+          } else {
+            try {
+              await Supabase.instance.client
+                  .from('conscrits')
+                  .update({'trads': event.trads})
+                  .eq('user_id', user.id)
+                  .ilike('name', event.bucque);
+            } catch (e) {
+              debugPrint('Erreur mise à jour trads conscrit événementiel: $e');
+            }
+          }
+        }
+      }
+
+      if (newlyAdded) {
+        monomeRefreshNotifier.value++;
+      }
+    } catch (e) {
+      debugPrint('Erreur lors de la vérification/ajout des conscrits événementiels : $e');
+    }
+  }
+
   Achievement? getAchievement(String achievementId) {
     try {
       return _achievements.firstWhere((a) => a.id == achievementId);
@@ -734,6 +809,7 @@ class AchievementService {
     }
 
     achievementsRefreshNotifier.value++;
+    await checkAndAddEventConscrits();
 
     // Jouer le son du succès s'il est débloqué et s'il existe
     if (achievement.isUnlocked && achievement.audioPath != null) {

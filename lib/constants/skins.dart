@@ -127,6 +127,13 @@ class AvatarSkins {
       requiredAchievementId: 'crapaud',
     ),
     SkinItem(
+      id: 'cagoule',
+      name: "Cagoul's",
+      zloeilsPrice: 1000,
+      assetPath: 'assets/skin_cagoule.png',
+      requiredAchievementId: 'bn',
+    ),
+    SkinItem(
       id: 'canaris',
       name: "Canari's",
       zloeilsPrice: 1000,

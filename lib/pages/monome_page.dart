@@ -9,6 +9,7 @@ import '../widgets/avatar_conscrit_widget.dart';
 import '../services/achievement_service.dart';
 import '../constants/skins.dart';
 import '../constants/bools_names.dart';
+import '../models/event_conscrit.dart';
 
 final ValueNotifier<int> monomeRefreshNotifier = ValueNotifier<int>(0);
 
@@ -172,8 +173,9 @@ class _MonomePageState extends State<MonomePage> with AutomaticKeepAliveClientMi
         debugPrint('Erreur chargement profil avatar/fams: $e');
       }
 
-      // 3. Charger les succès et calculer le total des Zloeils
+      // 3. Charger les succès, vérifier les conscrits événementiels et calculer le total des Zloeils
       await AchievementService().loadAchievements();
+      await AchievementService().checkAndAddEventConscrits();
       final computedZloeils = AchievementService().totalZloeils;
       if (computedZloeils > zloeils) {
         zloeils = computedZloeils;
@@ -224,29 +226,49 @@ class _MonomePageState extends State<MonomePage> with AutomaticKeepAliveClientMi
   }
 
   Future<void> _processImagesProgressively(List<Map<String, dynamic>> conscritsData) async {
-    if (_rawMonomeZgBytes == null) return;
-
     for (var conscrit in conscritsData) {
       if (!mounted) break;
 
-      final skinHex = conscrit['skin_color'] as String? ?? '#E5AA7A';
-      final hairHex = conscrit['hair_color'] as String? ?? '#9C5A3C';
-      final cacheKey = '${skinHex}_$hairHex';
+      final String name = (conscrit['name'] as String?) ?? '';
+      final eventConscrit = EventConscrits.findByBucque(name);
 
-      if (!_imageCache.containsKey(cacheKey)) {
-        final skinColor = ColorProcessor.colorFromHex(skinHex);
-        final hairColor = ColorProcessor.colorFromHex(hairHex);
+      if (eventConscrit != null) {
+        final cacheKey = eventConscrit.spriteAsset;
+        if (!_imageCache.containsKey(cacheKey)) {
+          try {
+            final data = await rootBundle.load(eventConscrit.spriteAsset);
+            final processedBytes = data.buffer.asUint8List();
+            if (mounted) {
+              setState(() {
+                _imageCache[cacheKey] = processedBytes;
+              });
+            }
+          } catch (e) {
+            debugPrint('Erreur lors du chargement du sprite conscrit événementiel ${eventConscrit.spriteAsset}: $e');
+          }
+        }
+      } else {
+        if (_rawMonomeZgBytes == null) continue;
 
-        final processedBytes = await ColorProcessor.processMonomeZg(
-          rawMonomeZgBytes: _rawMonomeZgBytes!,
-          skinColor: skinColor,
-          hairColor: hairColor,
-        );
+        final skinHex = conscrit['skin_color'] as String? ?? '#E5AA7A';
+        final hairHex = conscrit['hair_color'] as String? ?? '#9C5A3C';
+        final cacheKey = '${skinHex}_$hairHex';
 
-        if (processedBytes != null && mounted) {
-          setState(() {
-            _imageCache[cacheKey] = processedBytes;
-          });
+        if (!_imageCache.containsKey(cacheKey)) {
+          final skinColor = ColorProcessor.colorFromHex(skinHex);
+          final hairColor = ColorProcessor.colorFromHex(hairHex);
+
+          final processedBytes = await ColorProcessor.processMonomeZg(
+            rawMonomeZgBytes: _rawMonomeZgBytes!,
+            skinColor: skinColor,
+            hairColor: hairColor,
+          );
+
+          if (processedBytes != null && mounted) {
+            setState(() {
+              _imageCache[cacheKey] = processedBytes;
+            });
+          }
         }
       }
     }
@@ -608,11 +630,14 @@ class _MonomePageState extends State<MonomePage> with AutomaticKeepAliveClientMi
   }
 
   Widget _buildConscritTile(Map<String, dynamic> conscrit) {
+    final String name = (conscrit['name'] as String?) ?? '';
+    final eventConscrit = EventConscrits.findByBucque(name);
     final skinHex = conscrit['skin_color'] as String? ?? '#E5AA7A';
     final hairHex = conscrit['hair_color'] as String? ?? '#9C5A3C';
-    final cacheKey = '${skinHex}_$hairHex';
+    final cacheKey = eventConscrit != null
+        ? eventConscrit.spriteAsset
+        : '${skinHex}_$hairHex';
     final imageBytes = _imageCache[cacheKey];
-    final String name = (conscrit['name'] as String?) ?? '';
     final String conscritTabagns = (conscrit['tabagns'] as String?) ?? '';
     final String conscritFams = (conscrit['fams'] as String?) ?? '';
     final String conscritBools = (conscrit['bools'] as String?) ?? '';

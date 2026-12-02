@@ -105,6 +105,7 @@ flutter:
     - assets/skin_bache_verte.png
     - assets/skin_fignos.png
     - assets/skin_craps.png
+    - assets/skin_cagoule.png
     - assets/skin_jaune.png
     - assets/skin_cone.png
     - assets/skin_bache_perso.png
@@ -116,6 +117,9 @@ flutter:
     - assets/skin_cache_boule_cl.png
     - assets/skin_cache_boule_li.png
     - assets/skin_cache_boule_me.png
+    - assets/sprite_tatoulu.png
+    - assets/sprite_duc.png
+    - assets/sprite_nols.png
     - assets/bacchus.mp3
     - assets/disparus.mp3
     - assets/ecole.mp3

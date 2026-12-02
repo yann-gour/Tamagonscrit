@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../services/achievement_service.dart';
 import '../services/audio_service.dart';
+import '../constants/skins.dart';
+import '../models/event_conscrit.dart';
 
 class CarnsPage extends StatefulWidget {
   const CarnsPage({super.key});
@@ -140,6 +142,8 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                 final item = achievements[index];
                 final isHiddenAndLocked = !item.isUnlocked && item.isHidden;
                 final displaySubtitle = isHiddenAndLocked ? "???" : item.subtitle;
+                final hasSkin = AvatarSkins.skins.any((s) => s.requiredAchievementId == item.id);
+                final hasEventConscrit = EventConscrits.all.any((e) => e.achievementId == item.id);
 
                 return Card(
                   margin: const EdgeInsets.symmetric(vertical: 6.0),
@@ -233,6 +237,28 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
+                                if (hasSkin) ...[
+                                  Tooltip(
+                                    message: 'Débloque un skin',
+                                    child: Icon(
+                                      Icons.checkroom,
+                                      color: isDark ? Colors.purpleAccent : Colors.purple,
+                                      size: 16,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 4),
+                                ],
+                                if (hasEventConscrit) ...[
+                                  Tooltip(
+                                    message: 'Débloque un conscrit événementiel',
+                                    child: Icon(
+                                      Icons.person,
+                                      color: isDark ? Colors.blueAccent : Colors.blue.shade700,
+                                      size: 16,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 4),
+                                ],
                                 Icon(
                                   Icons.diamond,
                                   color: item.isUnlocked ? Colors.cyan : Colors.grey.shade400,
