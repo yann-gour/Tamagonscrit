@@ -689,6 +689,14 @@ class AchievementService {
     return achievement.isUnlocked;
   }
 
+  Achievement? getAchievement(String achievementId) {
+    try {
+      return _achievements.firstWhere((a) => a.id == achievementId);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> unlockAndShowPopup(BuildContext context, String achievementId) async {
     if (!_isLoaded) {
       await loadAchievements();

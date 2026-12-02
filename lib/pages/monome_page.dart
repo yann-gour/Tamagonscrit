@@ -412,6 +412,7 @@ class _MonomePageState extends State<MonomePage> with AutomaticKeepAliveClientMi
   Widget _buildSkinDropdown() {
     final textThemeColor = Theme.of(context).textTheme.bodyMedium?.color ?? Colors.black;
     final cardColor = Theme.of(context).cardColor;
+    final achievementService = AchievementService();
 
     return SizedBox(
       width: 135,
@@ -429,7 +430,11 @@ class _MonomePageState extends State<MonomePage> with AutomaticKeepAliveClientMi
           final label = skin.zloeilsPrice > 0
               ? '${skin.name} (${skin.zloeilsPrice} 💎)'
               : skin.name;
-          final bool isLocked = _zloeils < skin.zloeilsPrice;
+          final bool achievementUnlocked = skin.requiredAchievementId == null ||
+              achievementService.isUnlocked(skin.requiredAchievementId!);
+          final bool hasEnoughZloeils = _zloeils >= skin.zloeilsPrice;
+          final bool isLocked = !achievementUnlocked || !hasEnoughZloeils;
+
           return DropdownMenuItem<String>(
             value: skin.id,
             child: Text(
@@ -444,6 +449,24 @@ class _MonomePageState extends State<MonomePage> with AutomaticKeepAliveClientMi
         onChanged: (val) {
           if (val == null) return;
           final selectedSkin = AvatarSkins.getSkin(val);
+          final bool achievementUnlocked = selectedSkin.requiredAchievementId == null ||
+              achievementService.isUnlocked(selectedSkin.requiredAchievementId!);
+
+          if (!achievementUnlocked) {
+            final requiredAchievement = achievementService.getAchievement(selectedSkin.requiredAchievementId!);
+            final achievementTitle = requiredAchievement?.title ?? 'Requis';
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  'Tu dois d\'abord débloquer le succès « $achievementTitle » pour équiper ${selectedSkin.name} !',
+                ),
+                backgroundColor: Colors.redAccent,
+              ),
+            );
+            setState(() {});
+            return;
+          }
+
           if (_zloeils < selectedSkin.zloeilsPrice) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(

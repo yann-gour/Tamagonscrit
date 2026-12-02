@@ -580,6 +580,12 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
         if (_birse >= 100.0) {
           _showCongratulations();
         } else {
+          if (!_isEventDialogOpen && _startTime != null && _bools == null && !_hasShownElections) {
+            final elapsedSeconds = DateTime.now().toUtc().difference(_startTime!).inSeconds;
+            if (elapsedSeconds >= 3 * 3600) {
+              _showElectionsPopup();
+            }
+          }
           _checkHeureTradEvent();
           _check508Event();
           _checkRandomEvent();
@@ -649,6 +655,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
     if (!_isPageVisible || _isEventDialogOpen || _birse >= 100.0 || _isLoading || _isProcessingImages) return;
 
     final now = DateTime.now();
+    final todayStr = '${now.year}-${now.month}-${now.day}';
     if (_lastGpsCheckTime != null) {
       if (now.difference(_lastGpsCheckTime!).inSeconds < 30) return;
     }
@@ -670,7 +677,9 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
       );
 
       for (var locEvent in allLocationEvents) {
-        if (_triggeredLocationEvents.contains(locEvent.id)) continue;
+        await locEvent.resolveCoordinates();
+        final trackingKey = '${locEvent.id}_$todayStr';
+        if (_triggeredLocationEvents.contains(trackingKey)) continue;
 
         double distance = Geolocator.distanceBetween(
           position.latitude,
@@ -680,7 +689,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
         );
 
         if (distance <= locEvent.radiusMeters) {
-          _triggeredLocationEvents.add(locEvent.id);
+          _triggeredLocationEvents.add(trackingKey);
           final prefs = await SharedPreferences.getInstance();
           await prefs.setStringList('triggered_location_events', _triggeredLocationEvents.toList());
 
@@ -892,12 +901,6 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
       _showParrainagePopup();
     }
 
-    if (_startTime != null && !_hasShownElections) {
-      final elapsedSeconds = DateTime.now().toUtc().difference(_startTime!).inSeconds;
-      if (elapsedSeconds >= 3 * 3600) {
-        _showElectionsPopup();
-      }
-    }
   }
 
   void _scheduleNotifications() {

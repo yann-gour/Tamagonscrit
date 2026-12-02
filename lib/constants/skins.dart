@@ -4,6 +4,7 @@ class SkinItem {
   final int zloeilsPrice;
   final String? assetPath;
   final bool isRecolored;
+  final String? requiredAchievementId;
 
   const SkinItem({
     required this.id,
@@ -11,6 +12,7 @@ class SkinItem {
     required this.zloeilsPrice,
     this.assetPath,
     this.isRecolored = false,
+    this.requiredAchievementId,
   });
 }
 
@@ -61,42 +63,49 @@ class AvatarSkins {
       name: 'Cache boule (Ai)',
       zloeilsPrice: 200,
       assetPath: 'assets/skin_cache_boule_ai.png',
+      requiredAchievementId: 'monome_ai',
     ),
     SkinItem(
       id: 'cache_boule_an',
       name: 'Cache boule (An)',
       zloeilsPrice: 200,
       assetPath: 'assets/skin_cache_boule_an.png',
+      requiredAchievementId: 'monome_an',
     ),
     SkinItem(
       id: 'cache_boule_bo',
       name: 'Cache boule (Bo)',
       zloeilsPrice: 200,
       assetPath: 'assets/skin_cache_boule_bo.png',
+      requiredAchievementId: 'monome_bo',
     ),
     SkinItem(
       id: 'cache_boule_ch',
       name: 'Cache boule (Ch)',
       zloeilsPrice: 200,
       assetPath: 'assets/skin_cache_boule_ch.png',
+      requiredAchievementId: 'monome_ch',
     ),
     SkinItem(
       id: 'cache_boule_cl',
       name: 'Cache boule (Cl)',
       zloeilsPrice: 200,
       assetPath: 'assets/skin_cache_boule_cl.png',
+      requiredAchievementId: 'monome_cl',
     ),
     SkinItem(
       id: 'cache_boule_li',
       name: 'Cache boule (Li)',
       zloeilsPrice: 200,
       assetPath: 'assets/skin_cache_boule_li.png',
+      requiredAchievementId: 'monome_li',
     ),
     SkinItem(
       id: 'cache_boule_me',
       name: 'Cache boule (Me)',
       zloeilsPrice: 200,
       assetPath: 'assets/skin_cache_boule_me.png',
+      requiredAchievementId: 'monome_me',
     ),
     SkinItem(
       id: 'equerre',
@@ -115,6 +124,7 @@ class AvatarSkins {
       name: "Crap's",
       zloeilsPrice: 1000,
       assetPath: 'assets/skin_craps.png',
+      requiredAchievementId: 'crapaud',
     ),
     SkinItem(
       id: 'canaris',
@@ -127,6 +137,7 @@ class AvatarSkins {
       name: "Nol's",
       zloeilsPrice: 1000000,
       assetPath: 'assets/skin_nols.png',
+      requiredAchievementId: 'nols',
     ),
   ];
 
