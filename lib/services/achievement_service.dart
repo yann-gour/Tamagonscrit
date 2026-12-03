@@ -268,7 +268,6 @@ class AchievementService {
       description: "Bravo tu es un vrai iénarque !",
       icon: Symbols.home_pin,
       zloeils: 1000,
-      isHidden: true,
     ),
     Achievement(
     id: 'liancourt',
@@ -277,7 +276,6 @@ class AchievementService {
     description: "Déjà commit's ?",
     icon: Symbols.home_pin,
     zloeils: 1000,
-    isHidden: true,
     ),
     Achievement(
       id: 'crapaud',

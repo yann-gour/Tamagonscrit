@@ -23,17 +23,22 @@ class LocationEvent {
   });
 
   /// Résout l'adresse en coordonnées GPS précises via le package geocoding si disponible.
+  /// En cas d'échec ou sur le web, utilise les coordonnées de secours (hardcodées).
   Future<void> resolveCoordinates() async {
-    if (_isGeocoded || address == null || address!.isEmpty) return;
+    if (_isGeocoded || address == null || address!.isEmpty || kIsWeb) {
+      _isGeocoded = true;
+      return;
+    }
     try {
       List<Location> locations = await locationFromAddress(address!);
       if (locations.isNotEmpty) {
         latitude = locations.first.latitude;
         longitude = locations.first.longitude;
-        _isGeocoded = true;
       }
     } catch (e) {
-      debugPrint('Erreur géocodage pour l\'adresse "$address": $e');
+      // Utilisation silencieuse des coordonnées hardcodées de secours en cas d'indisponibilité du service natif
+    } finally {
+      _isGeocoded = true;
     }
   }
 }

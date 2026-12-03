@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'conscrit_page.dart';
@@ -333,7 +334,10 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tamagonscrit'),
+        title: Text(
+          'Tamagonscrit',
+          style: GoogleFonts.nabla(fontSize: 24),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.person),

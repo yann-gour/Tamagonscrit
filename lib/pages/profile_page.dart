@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../constants/app_text_styles.dart';
 import '../main.dart'; // Pour accéder à themeNotifier
 import '../services/notification_service.dart';
 
@@ -166,13 +167,14 @@ class _ProfilePageState extends State<ProfilePage> {
                   child: Icon(Icons.person, size: 50),
                 ),
                 const SizedBox(height: 24),
-                const Text(
+                Text(
                   'Informations Gadz\'arts',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: AppTextStyles.sectionHeader,
                 ),
                 const SizedBox(height: 16),
                 TextField(
                   controller: _bucqueController,
+                  style: AppTextStyles.inputText,
                   decoration: const InputDecoration(
                     labelText: 'Bucque *',
                     border: OutlineInputBorder(),
@@ -181,6 +183,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 const SizedBox(height: 16),
                 TextField(
                   controller: _famsController,
+                  style: AppTextStyles.inputText,
                   decoration: const InputDecoration(
                     labelText: 'Fam\'s',
                     border: OutlineInputBorder(),
@@ -189,6 +192,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
                   initialValue: _selectedTabagns,
+                  style: AppTextStyles.inputText,
                   decoration: const InputDecoration(
                     labelText: 'Tabagn\'s',
                     border: OutlineInputBorder(),
@@ -212,6 +216,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 const SizedBox(height: 16),
                 TextField(
                   controller: _promsController,
+                  style: AppTextStyles.inputText,
                   decoration: const InputDecoration(
                     labelText: 'Prom\'s',
                     border: OutlineInputBorder(),
@@ -221,6 +226,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 const SizedBox(height: 16),
                 TextField(
                   controller: _strassController,
+                  style: AppTextStyles.inputText,
                   decoration: const InputDecoration(
                     labelText: 'Strass',
                     border: OutlineInputBorder(),
@@ -229,13 +235,14 @@ class _ProfilePageState extends State<ProfilePage> {
                 const SizedBox(height: 24),
                 const Divider(),
                 const SizedBox(height: 16),
-                const Text(
+                Text(
                   'Compte & Sécurité',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: AppTextStyles.sectionHeader,
                 ),
                 const SizedBox(height: 16),
                 TextField(
                   controller: _emailController,
+                  style: AppTextStyles.inputText,
                   decoration: const InputDecoration(
                     labelText: 'Nouvel Email',
                     border: OutlineInputBorder(),
@@ -245,6 +252,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 const SizedBox(height: 16),
                 TextField(
                   controller: _passwordController,
+                  style: AppTextStyles.inputText,
                   decoration: const InputDecoration(
                     labelText: 'Nouveau Mot de passe',
                     border: OutlineInputBorder(),
@@ -266,9 +274,9 @@ class _ProfilePageState extends State<ProfilePage> {
                 const SizedBox(height: 32),
                 const Divider(),
                 const SizedBox(height: 16),
-                const Text(
+                Text(
                   'Apparence',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: AppTextStyles.sectionHeader,
                 ),
                 const SizedBox(height: 16),
                 ValueListenableBuilder<ThemeMode>(
@@ -302,9 +310,9 @@ class _ProfilePageState extends State<ProfilePage> {
                 const SizedBox(height: 32),
                 const Divider(),
                 const SizedBox(height: 16),
-                const Text(
+                Text(
                   'Notifications',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: AppTextStyles.sectionHeader,
                 ),
                 const SizedBox(height: 8),
                 SwitchListTile(

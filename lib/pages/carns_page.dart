@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../services/achievement_service.dart';
 import '../services/audio_service.dart';
 import '../constants/skins.dart';
@@ -72,21 +73,28 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
     final totalCount = achievements.length;
     final double progress = totalCount > 0 ? unlockedCount / totalCount : 0.0;
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        children: [
-          const Text(
-            "Carn's",
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            "Pages du carn's",
-            style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
-          ),
+    return Theme(
+      data: theme.copyWith(
+        textTheme: GoogleFonts.jacquard12TextTheme(theme.textTheme).apply(
+          fontSizeFactor: 2.5,
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            Text(
+              "Carn's",
+              style: GoogleFonts.jacquard12(fontSize: 48, fontWeight: FontWeight.normal),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              "Pages du carn's",
+              style: GoogleFonts.jacquard12(fontSize: 28, color: Colors.grey.shade600, fontWeight: FontWeight.normal),
+            ),
           const SizedBox(height: 16),
           // Carte de progression globale
           Card(
@@ -99,9 +107,9 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
+                      Text(
                         "Progression du carn's",
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                        style: GoogleFonts.jacquard12(fontWeight: FontWeight.normal, fontSize: 32),
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -111,8 +119,9 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                         ),
                         child: Text(
                           "$unlockedCount / $totalCount",
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
+                          style: GoogleFonts.jacquard12(
+                            fontSize: 24,
+                            fontWeight: FontWeight.normal,
                             color: Theme.of(context).colorScheme.onPrimaryContainer,
                           ),
                         ),
@@ -221,9 +230,9 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                         Expanded(
                           child: Text(
                             isHiddenAndLocked ? "???" : item.title,
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
+                            style: GoogleFonts.jacquard12(
+                              fontWeight: FontWeight.normal,
+                              fontSize: 32,
                               color: item.isUnlocked
                                   ? Theme.of(context).colorScheme.onSurface
                                   : Colors.grey.shade700,
@@ -267,9 +276,9 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                                 const SizedBox(width: 2),
                                 Text(
                                   '+${item.zloeils}',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.bold,
+                                  style: GoogleFonts.jacquard12(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.normal,
                                     color: item.isUnlocked ? Colors.cyan : Colors.grey.shade500,
                                   ),
                                 ),
@@ -287,9 +296,9 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                                 const SizedBox(width: 2),
                                 Text(
                                   '${item.unlockPercentage.toStringAsFixed(1)}%',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w500,
+                                  style: GoogleFonts.jacquard12(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.normal,
                                     color: isDark ? Colors.grey.shade400 : Colors.grey.shade600,
                                   ),
                                 ),
@@ -312,9 +321,9 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                           if (displaySubtitle.isNotEmpty) ...[
                             Text(
                               displaySubtitle,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
+                              style: GoogleFonts.jacquard12(
+                                fontSize: 24,
+                                fontWeight: FontWeight.normal,
                                 color: item.isUnlocked
                                     ? Theme.of(context).colorScheme.primary
                                     : Colors.grey.shade600,
@@ -343,9 +352,9 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                                 const SizedBox(width: 8),
                                 Text(
                                   '${_formatProgressValue(item.currentProgress)} / ${_formatProgressValue(item.maxProgress)}',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.bold,
+                                  style: GoogleFonts.jacquard12(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.normal,
                                     color: item.isUnlocked
                                         ? (isDark ? Colors.amber.shade400 : Colors.amber.shade800)
                                         : (isDark ? Colors.grey.shade300 : Colors.grey.shade700),
@@ -357,9 +366,10 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                           ],
                           Text(
                             item.isUnlocked ? item.description : "???",
-                            style: TextStyle(
-                              fontSize: 13,
+                            style: GoogleFonts.jacquard12(
+                              fontSize: 24,
                               fontStyle: FontStyle.italic,
+                              fontWeight: FontWeight.normal,
                               color: item.isUnlocked
                                   ? Theme.of(context).textTheme.bodyMedium?.color
                                   : Colors.grey.shade500,
@@ -375,6 +385,7 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
           ),
         ],
       ),
+    ),
     );
   }
 }

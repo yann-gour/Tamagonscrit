@@ -7,6 +7,7 @@ import '../widgets/sprite_sheet_animator.dart';
 import '../widgets/avatar_conscrit_widget.dart';
 import 'home_page.dart' show homeTabNotifier;
 import 'monome_page.dart' show monomeRefreshNotifier;
+import '../constants/app_text_styles.dart';
 import '../models/event_conscrit.dart';
 
 class ProfileFieldEditor extends StatefulWidget {
@@ -260,10 +261,7 @@ class GadzScoreTile extends StatelessWidget {
                           line1Text,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 15,
-                          ),
+                          style: AppTextStyles.nameAndBucque,
                         ),
                       ),
                       if (isMe)
@@ -278,7 +276,7 @@ class GadzScoreTile extends StatelessWidget {
                             "phy's",
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 10,
+                              fontSize: 8,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -290,7 +288,7 @@ class GadzScoreTile extends StatelessWidget {
                       line2Text,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+                      style: TextStyle(fontSize: 8, color: Colors.grey.shade700),
                     ),
                 ],
               ),
@@ -300,7 +298,7 @@ class GadzScoreTile extends StatelessWidget {
               "${_formatScore(gadz.score)} Trad's",
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
-                fontSize: 15,
+                fontSize: 11,
                 color: Colors.orange,
               ),
             ),
@@ -1871,16 +1869,20 @@ class _LeaderboardPageState extends State<LeaderboardPage>
       length: 7,
       child: Column(
         children: [
-          const Padding(
-            padding: EdgeInsets.only(top: 16.0, bottom: 8.0),
+          Padding(
+            padding: const EdgeInsets.only(top: 16.0, bottom: 8.0),
             child: Text(
               'Zprom\'s',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              style: AppTextStyles.pageHeader,
             ),
           ),
-          const TabBar(
+          TabBar(
             isScrollable: true,
-            tabs: [
+            labelStyle: AppTextStyles.tabBarLabel,
+            unselectedLabelStyle: AppTextStyles.tabBarLabel.copyWith(
+              fontWeight: FontWeight.normal,
+            ),
+            tabs: const [
               Tab(
                 icon: Icon(Icons.person),
                 text: 'Top gadz',

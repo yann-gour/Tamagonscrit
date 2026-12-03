@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:typed_data';
 import '../utils/color_processor.dart';
+import '../constants/app_text_styles.dart';
 import '../constants/color_palettes.dart';
 import '../utils/conscrit_names.dart';
 import '../widgets/sprite_sheet_animator.dart';
@@ -1627,7 +1628,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
   }
 
   Widget _buildEnergyRemainingTime() {
-    return _buildStatRemainingTime('energie', _energie, fontSize: 16, includeLeadingSpace: true);
+    return _buildStatRemainingTime('energie', _energie, fontSize: 10, includeLeadingSpace: true);
   }
 
   Widget _buildTrendIndicator(String stat, {double iconSize = 20}) {
@@ -1659,7 +1660,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(topLabel, style: const TextStyle(fontWeight: FontWeight.bold)),
+        Text(topLabel, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 10)),
         const SizedBox(height: 8),
         SizedBox(
           height: 150,
@@ -1675,7 +1676,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
           ),
         ),
         const SizedBox(height: 8),
-        Text(bottomLabel, style: const TextStyle(fontWeight: FontWeight.bold)),
+        Text(bottomLabel, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 10)),
         const SizedBox(height: 12),
         Column(
           mainAxisSize: MainAxisSize.min,
@@ -1688,7 +1689,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     color: color,
-                    fontSize: 16,
+                    fontSize: 12,
                   ),
                 ),
                 const SizedBox(width: 2),
@@ -1726,17 +1727,15 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
                   children: [
                     Column(
                       children: [
-                        const Text(
+                        Text(
                           'Mon Conscrit',
-                          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                          style: AppTextStyles.pageHeader,
                         ),
                         if (_name.isNotEmpty) ...[
                           const SizedBox(height: 4),
                           Text(
                             _name,
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
+                            style: AppTextStyles.nameAndBucque.copyWith(
                               color: Theme.of(context).colorScheme.primary,
                             ),
                           ),
@@ -1744,7 +1743,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
                             Text(
                               _conscritFams!,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: 10,
                                 fontWeight: FontWeight.w500,
                                 color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.8),
                               ),
@@ -1753,7 +1752,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
                             Text(
                               BoolsNames.getDisplayName(_bools!, _tabagns),
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: 10,
                                 fontWeight: FontWeight.w500,
                                 color: Theme.of(context).colorScheme.secondary,
                               ),
@@ -1790,7 +1789,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
                                   '$_brousoufs',
                                   style: const TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    fontSize: 14,
+                                    fontSize: 10,
                                   ),
                                 ),
                               ],
@@ -1821,7 +1820,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
                     'Énergie',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      fontSize: 18,
+                      fontSize: 12,
                       color: Colors.green,
                     ),
                   ),

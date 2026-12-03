@@ -142,7 +142,7 @@ class AvatarSkins {
     SkinItem(
       id: 'nols',
       name: "Nol's",
-      zloeilsPrice: 1000000,
+      zloeilsPrice: 10,
       assetPath: 'assets/skin_nols.png',
       requiredAchievementId: 'nols',
     ),
