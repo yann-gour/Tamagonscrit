@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:web_color_picker/web_color_picker.dart';
@@ -8,7 +7,6 @@ import '../utils/color_processor.dart';
 import '../widgets/sprite_sheet_animator.dart';
 import '../widgets/avatar_conscrit_widget.dart';
 import '../services/achievement_service.dart';
-import '../constants/app_text_styles.dart';
 import '../constants/skins.dart';
 import '../constants/bools_names.dart';
 import '../models/event_conscrit.dart';
@@ -379,13 +377,13 @@ class _MonomePageState extends State<MonomePage> with AutomaticKeepAliveClientMi
           border: OutlineInputBorder(),
           labelText: 'État',
         ),
-        style: GoogleFonts.pressStart2p(fontSize: 10, color: textThemeColor),
+        style: TextStyle(fontSize: 12, color: textThemeColor, fontWeight: FontWeight.w500),
         items: AvatarConscritWidget.stateLabels.entries.map((entry) {
           return DropdownMenuItem<String>(
             value: entry.key,
             child: Text(
               entry.value,
-              style: GoogleFonts.pressStart2p(fontSize: 9, color: textThemeColor),
+              style: TextStyle(fontSize: 11, color: textThemeColor),
             ),
           );
         }).toList(),
@@ -413,15 +411,15 @@ class _MonomePageState extends State<MonomePage> with AutomaticKeepAliveClientMi
           border: OutlineInputBorder(),
           labelText: 'Biaude',
         ),
-        style: GoogleFonts.pressStart2p(fontSize: 10, color: textThemeColor),
-        items: [
+        style: TextStyle(fontSize: 12, color: textThemeColor, fontWeight: FontWeight.w500),
+        items: const [
           DropdownMenuItem<bool>(
             value: false,
-            child: Text('Zgrise', style: GoogleFonts.pressStart2p(fontSize: 9, color: textThemeColor)),
+            child: Text('Zgrise', style: TextStyle(fontSize: 11)),
           ),
           DropdownMenuItem<bool>(
             value: true,
-            child: Text('Zblanche', style: GoogleFonts.pressStart2p(fontSize: 9, color: textThemeColor)),
+            child: Text('Zblanche', style: TextStyle(fontSize: 11)),
           ),
         ],
         onChanged: (val) {
@@ -449,7 +447,7 @@ class _MonomePageState extends State<MonomePage> with AutomaticKeepAliveClientMi
           border: OutlineInputBorder(),
           labelText: 'Zloeils',
         ),
-        style: GoogleFonts.pressStart2p(fontSize: 10, color: textThemeColor),
+        style: TextStyle(fontSize: 12, color: textThemeColor, fontWeight: FontWeight.w500),
         items: AvatarSkins.sortedSkins.map((skin) {
           final label = skin.zloeilsPrice > 0
               ? '${skin.name} (${skin.zloeilsPrice} 💎)'
@@ -843,15 +841,15 @@ class _MonomePageState extends State<MonomePage> with AutomaticKeepAliveClientMi
                   children: [
                     Column(
                       children: [
-                        Text(
+                        const Text(
                           "Gadz'Arts, en monôme !",
-                          style: AppTextStyles.pageHeader,
+                          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           'Score Trad\'s total : $formattedTrads',
                           style: const TextStyle(
-                            fontSize: 12,
+                            fontSize: 18,
                             fontWeight: FontWeight.w600,
                             color: Colors.orange,
                           ),
@@ -860,7 +858,7 @@ class _MonomePageState extends State<MonomePage> with AutomaticKeepAliveClientMi
                         Text(
                           'Conscrits usinés : ${_conscrits.length}',
                           style: const TextStyle(
-                            fontSize: 10,
+                            fontSize: 14,
                             fontWeight: FontWeight.w500,
                             color: Colors.blueGrey,
                           ),

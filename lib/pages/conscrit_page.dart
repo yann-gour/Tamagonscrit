@@ -5,7 +5,6 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:typed_data';
 import '../utils/color_processor.dart';
-import '../constants/app_text_styles.dart';
 import '../constants/color_palettes.dart';
 import '../utils/conscrit_names.dart';
 import '../widgets/sprite_sheet_animator.dart';
@@ -1727,15 +1726,17 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
                   children: [
                     Column(
                       children: [
-                        Text(
+                        const Text(
                           'Mon Conscrit',
-                          style: AppTextStyles.pageHeader,
+                          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                         ),
                         if (_name.isNotEmpty) ...[
                           const SizedBox(height: 4),
                           Text(
                             _name,
-                            style: AppTextStyles.nameAndBucque.copyWith(
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
                               color: Theme.of(context).colorScheme.primary,
                             ),
                           ),
@@ -1743,7 +1744,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
                             Text(
                               _conscritFams!,
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w500,
                                 color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.8),
                               ),
@@ -1752,7 +1753,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
                             Text(
                               BoolsNames.getDisplayName(_bools!, _tabagns),
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w500,
                                 color: Theme.of(context).colorScheme.secondary,
                               ),

@@ -88,12 +88,12 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
           children: [
             Text(
               "Carn's",
-              style: GoogleFonts.jacquard12(fontSize: 48, fontWeight: FontWeight.normal),
+              style: GoogleFonts.jacquard12(fontSize: 32, fontWeight: FontWeight.normal),
             ),
             const SizedBox(height: 6),
             Text(
               "Pages du carn's",
-              style: GoogleFonts.jacquard12(fontSize: 28, color: Colors.grey.shade600, fontWeight: FontWeight.normal),
+              style: GoogleFonts.jacquard12(fontSize: 24, color: Colors.grey.shade600, fontWeight: FontWeight.normal),
             ),
           const SizedBox(height: 16),
           // Carte de progression globale
@@ -109,7 +109,7 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                     children: [
                       Text(
                         "Progression du carn's",
-                        style: GoogleFonts.jacquard12(fontWeight: FontWeight.normal, fontSize: 32),
+                        style: GoogleFonts.jacquard12(fontWeight: FontWeight.normal, fontSize: 24),
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -232,7 +232,7 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                             isHiddenAndLocked ? "???" : item.title,
                             style: GoogleFonts.jacquard12(
                               fontWeight: FontWeight.normal,
-                              fontSize: 32,
+                              fontSize: 28,
                               color: item.isUnlocked
                                   ? Theme.of(context).colorScheme.onSurface
                                   : Colors.grey.shade700,
@@ -322,7 +322,7 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                             Text(
                               displaySubtitle,
                               style: GoogleFonts.jacquard12(
-                                fontSize: 24,
+                                fontSize: 22,
                                 fontWeight: FontWeight.normal,
                                 color: item.isUnlocked
                                     ? Theme.of(context).colorScheme.primary
@@ -353,7 +353,7 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                                 Text(
                                   '${_formatProgressValue(item.currentProgress)} / ${_formatProgressValue(item.maxProgress)}',
                                   style: GoogleFonts.jacquard12(
-                                    fontSize: 22,
+                                    fontSize: 18,
                                     fontWeight: FontWeight.normal,
                                     color: item.isUnlocked
                                         ? (isDark ? Colors.amber.shade400 : Colors.amber.shade800)
@@ -367,7 +367,7 @@ class _CarnsPageState extends State<CarnsPage> with AutomaticKeepAliveClientMixi
                           Text(
                             item.isUnlocked ? item.description : "???",
                             style: GoogleFonts.jacquard12(
-                              fontSize: 24,
+                              fontSize: 18,
                               fontStyle: FontStyle.italic,
                               fontWeight: FontWeight.normal,
                               color: item.isUnlocked

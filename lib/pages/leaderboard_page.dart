@@ -7,7 +7,6 @@ import '../widgets/sprite_sheet_animator.dart';
 import '../widgets/avatar_conscrit_widget.dart';
 import 'home_page.dart' show homeTabNotifier;
 import 'monome_page.dart' show monomeRefreshNotifier;
-import '../constants/app_text_styles.dart';
 import '../models/event_conscrit.dart';
 
 class ProfileFieldEditor extends StatefulWidget {
@@ -261,7 +260,10 @@ class GadzScoreTile extends StatelessWidget {
                           line1Text,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.nameAndBucque,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15,
+                          ),
                         ),
                       ),
                       if (isMe)
@@ -1869,20 +1871,16 @@ class _LeaderboardPageState extends State<LeaderboardPage>
       length: 7,
       child: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 16.0, bottom: 8.0),
+          const Padding(
+            padding: EdgeInsets.only(top: 16.0, bottom: 8.0),
             child: Text(
               'Zprom\'s',
-              style: AppTextStyles.pageHeader,
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
           ),
-          TabBar(
+          const TabBar(
             isScrollable: true,
-            labelStyle: AppTextStyles.tabBarLabel,
-            unselectedLabelStyle: AppTextStyles.tabBarLabel.copyWith(
-              fontWeight: FontWeight.normal,
-            ),
-            tabs: const [
+            tabs: [
               Tab(
                 icon: Icon(Icons.person),
                 text: 'Top gadz',
