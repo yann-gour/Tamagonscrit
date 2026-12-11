@@ -903,13 +903,13 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
       _show100JoursPopup();
     }
 
-    // Popup Bapt's si Trad's >= 50 et pas encore affiché
-    if (_trads >= 50.0 && !_hasShownBapts) {
+    // Popup Bapt's si Trad's >= 70 et pas encore affiché
+    if (_trads >= 70.0 && !_hasShownBapts) {
       _showBaptsPopup();
     }
 
-    // Popup Parrainage si Trad's >= 10 et pas encore affiché
-    if (_trads >= 10.0 && !_hasShownParrainage) {
+    // Popup Parrainage si Trad's >= 40 et pas encore affiché
+    if (_trads >= 40.0 && !_hasShownParrainage) {
       _showParrainagePopup();
     }
 

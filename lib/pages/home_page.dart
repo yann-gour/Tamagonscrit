@@ -333,7 +333,14 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tamagonscrit'),
+        toolbarHeight: 76,
+        title: Image.asset(
+          'assets/logo_tamagonscrit.jpeg',
+          height: 64,
+          fit: BoxFit.contain,
+        ),
+        titleSpacing: 16.0,
+        centerTitle: false,
         actions: [
           IconButton(
             icon: const Icon(Icons.person),
