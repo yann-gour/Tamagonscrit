@@ -897,7 +897,7 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
       _currentImage = 'conscrit.png';
       _saveStateToSupabase();
     }
-    
+
     // Popup 100 jours si Birse >= 50 et pas encore affiché
     if (_birse >= 50.0 && !_hasShown100Jours) {
       _show100JoursPopup();
@@ -1453,8 +1453,8 @@ class _ConscritPageState extends State<ConscritPage> with AutomaticKeepAliveClie
               ElevatedButton(
                 onPressed: () {
                   setState(() {
-                    _trads = (_trads + 40.0).clamp(0.0, 100.0);
-                    _energie = (_energie - 30.0).clamp(0.0, 100.0);
+                    _trads = (_trads + 30.0).clamp(0.0, 100.0);
+                    _energie = (_energie - 20.0).clamp(0.0, 100.0);
                   });
                   _saveStateToSupabase();
                   Navigator.of(context).pop();
